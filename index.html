@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中東戰爭每日情報簡報 — 2026年3月6日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2234;
+    --bg-table-header: #1e293b;
+    --bg-table-even: #151d2e;
+    --bg-table-odd: #111827;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --accent-cyan: #06b6d4;
+    --accent-emerald: #10b981;
+    --border-color: #1e293b;
+    --border-accent: #334155;
+    --highlight: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+  }
+  .classification {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-amber);
+    background: rgba(245, 158, 11, 0.1);
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .header-meta strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* Sections */
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h2::before {
+    content: '';
+    width: 4px;
+    height: 1.25rem;
+    background: var(--accent-red);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Escalation indicator card */
+  .escalation-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-red);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .escalation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .escalation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+  }
+  .escalation-item .label { font-size: 0.85rem; color: var(--text-secondary); }
+  .escalation-item .value { font-weight: 700; color: var(--accent-red); font-size: 0.9rem; }
+  .escalation-item .value.extreme {
+    background: rgba(239, 68, 68, 0.15);
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+
+  .assessment-text {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    text-align: justify;
+  }
+  .assessment-text strong { color: var(--text-primary); }
+
+  /* Executive summary */
+  .exec-summary {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 2;
+    text-align: justify;
+  }
+
+  /* Tables */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.25rem 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+  .table-wrapper::-webkit-scrollbar { height: 6px; }
+  .table-wrapper::-webkit-scrollbar-track { background: var(--bg-secondary); }
+  .table-wrapper::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    min-width: 800px;
+  }
+  thead th {
+    background: var(--bg-table-header);
+    color: var(--accent-cyan);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.8rem 0.75rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--border-accent);
+    position: sticky;
+    top: 0;
+  }
+  tbody td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:nth-child(even) { background: var(--bg-table-even); }
+  tbody tr:nth-child(odd) { background: var(--bg-table-odd); }
+  tbody tr:hover { background: rgba(6, 182, 212, 0.05); }
+  td strong { color: var(--text-primary); }
+  td a {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(6, 182, 212, 0.4);
+  }
+  td a:hover { border-bottom-style: solid; }
+
+  /* Strategic analysis */
+  .analysis-list {
+    list-style: none;
+    margin: 1.25rem 0;
+  }
+  .analysis-list li {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-amber);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    text-align: justify;
+  }
+  .analysis-list li strong {
+    color: var(--highlight);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+  }
+  .sources {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+  .sources strong { color: var(--text-secondary); }
+  .end-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    font-style: italic;
+  }
+
+  /* RWD */
+  @media (max-width: 640px) {
+    .container { padding: 1rem; }
+    .header { padding: 2rem 0.5rem 1.5rem; }
+    .escalation-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.78rem; min-width: 650px; }
+    thead th, tbody td { padding: 0.5rem; }
+    .analysis-list li { padding: 1rem; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; color: #111; }
+    .container { max-width: 100%; }
+    .header h1 { -webkit-text-fill-color: #111; background: none; }
+    h2::before { background: #333; }
+    .escalation-card, .exec-summary, .analysis-list li { border-color: #ccc; background: #f9f9f9; }
+    table { min-width: unset; }
+    thead th { background: #eee; color: #333; }
+    tbody tr:nth-child(even) { background: #f5f5f5; }
+    tbody tr:nth-child(odd) { background: #fff; }
+    td, th { color: #333; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="classification">非機密 // 僅供分析使用</div>
+    <h1>中東戰爭每日情報簡報</h1>
+    <div class="header-meta">
+      <strong>日期：</strong>2026年3月6日<br>
+      <strong>彙編單位：</strong>Artiat 地緣政治情報組<br>
+      <strong>報告期間：</strong>3月5日 00:00 UTC – 3月6日 05:00 UTC（開戰第六天）
+    </div>
+  </header>
+
+  <!-- Escalation Indicators -->
+  <h2>衝突升級指標（過去 24–48 小時）</h2>
+  <div class="escalation-card">
+    <div class="escalation-grid">
+      <div class="escalation-item">
+        <span class="label">整體衝突走向</span>
+        <span class="value extreme">持續升級中</span>
+      </div>
+      <div class="escalation-item">
+        <span class="label">升級風險（未來 7 天）</span>
+        <span class="value extreme">極高</span>
+      </div>
+      <div class="escalation-item">
+        <span class="label">區域外溢風險</span>
+        <span class="value extreme">極高</span>
+      </div>
+    </div>
+    <div class="assessment-text">
+      <strong>評估依據：</strong>
+      衝突已進入第六天，目前看不到任何外交斡旋的退場機制。以色列對德黑蘭核心基礎設施發動「大規模多波次打擊」，同時對貝魯特南郊進行 11 次以上空襲，實質開啟雙線空中作戰。伊朗以飛彈反擊特拉維夫及美軍在區域內的基地；與此同時，美國參議院否決了限制總統戰爭權力的決議案——等同於為持續及擴大軍事行動開綠燈。衝突已經外溢至亞塞拜然（遭伊朗打擊）、土耳其（北約攔截伊朗彈道飛彈）及阿聯酋（杜拜週邊設施遇襲），區域圍堵的可能性正急速降低。
+    </div>
+  </div>
+
+  <!-- Executive Summary -->
+  <h2>執行摘要</h2>
+  <div class="exec-summary">
+    美以聯軍對伊朗的軍事行動於 3 月 5–6 日進入第六天，多個戰場均出現顯著升級。以色列國防軍宣布對德黑蘭關鍵政權基礎設施發動「大規模多波次打擊」，同時對貝魯特南郊（達希耶區）的真主黨陣地進行至少 11 次空襲——以色列財政部長斯莫特里奇公開揚言要將該地區「變成和加薩的汗尤尼斯一樣」。伊朗以飛彈反擊以色列，特拉維夫與耶路撒冷響起防空警報，同時攻擊了美軍在區域內的基地。美國參議院否決了民主黨提出的戰爭權力決議案；川普本人則聲稱要「參與挑選伊朗的下一任領導人」——此一表態顯示政權更迭已成為美國實際上的戰爭目標。五角大廈公布的影片證實伊朗無人機母艦「迪納號」（IRIS Dena）已被擊沉（3 月 4 日由美軍潛艇在斯里蘭卡外海以魚雷擊沉），並確認有 6 名美軍士兵在科威特舒艾拜港的無人機攻擊中陣亡。黎巴嫩當局通報自真主黨 3 月 1 日參戰以來，已有 123 人死亡、683 人受傷；伊朗官方媒體報導累計傷亡已超過 1,045 人死亡及 6,000 多人受傷。
+  </div>
+
+  <!-- Table 1 -->
+  <h2>表 1 — 關鍵事件與多方觀點</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>戰局</th>
+          <th>重要性</th>
+          <th>來源</th>
+          <th>事件</th>
+          <th>重點摘要</th>
+          <th>戰略影響</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td style="color:var(--accent-red);">&#x1F534;</td>
+          <td><strong>重大</strong></td>
+          <td><a href="https://apnews.com/article/iran-israel-us-march-05-2026-6a76668997a43855cc37eff7f4829615">美聯社</a> / 白宮</td>
+          <td><strong>川普要求主導伊朗下任領導人選</strong></td>
+          <td>川普表示應「參與挑選伊朗下一任最高領導人」，明確排除哈梅內伊之子莫吉塔巴。</td>
+          <td>確認政權更迭已成為美國的實質戰爭目標，封堵了短期內外交斡旋的空間，預示作戰將長期化。</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td style="color:var(--accent-red);">&#x1F534;</td>
+          <td><strong>重大</strong></td>
+          <td><a href="https://www.nytimes.com/live/2026/03/05/world/iran-war-israel-trump">紐約時報</a> / 以色列國防軍</td>
+          <td><strong>以色列對德黑蘭基礎設施發動「大規模多波次打擊」</strong></td>
+          <td>以色列國防軍於當地時間週五凌晨對德黑蘭核心政權設施實施大規模空襲；CNN 駐地記者聽到持續性戰機轟鳴。</td>
+          <td>展現以色列有能力且有意願反覆打擊伊朗首都，大幅提高了未來任何降級談判的門檻。</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td style="color:var(--accent-red);">&#x1F534;</td>
+          <td><strong>重大</strong></td>
+          <td><a href="https://www.cbsnews.com/live-updates/us-iran-war-spreads-azerbaijan-israel-strikes-tehran-lebanon/">CBS News</a> / 美國參議院</td>
+          <td><strong>參議院否決限制川普戰爭權力的決議案</strong></td>
+          <td>共和黨參議員封殺了民主黨的決議，該決議原本要求川普在未獲國會授權下停止對伊軍事行動。</td>
+          <td>移除了對行政部門最主要的國內法律制衡，使持續或擴大軍事行動不再受到立法約束。</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td style="color:var(--accent-red);">&#x1F534;</td>
+          <td><strong>重大</strong></td>
+          <td><a href="https://www.theguardian.com/world/2026/mar/05/israel-orders-people-evacuate-beirut-suburbs-lebanon-iran">衛報</a> / 黎巴嫩衛生部</td>
+          <td><strong>以色列對貝魯特南郊發動 11 次以上空襲</strong></td>
+          <td>以色列下令貝魯特南部居民大規模撤離後對達希耶區進行毀滅性轟炸；財政部長斯莫特里奇揚言「要讓它變得跟汗尤尼斯一樣」。</td>
+          <td>在黎巴嫩全面開闢第二戰線，消耗真主黨戰力，並提高國防部長卡茨 3 月 3 日已授權的地面入侵之實施機率。</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td style="color:var(--accent-red);">&#x1F534;</td>
+          <td>中等</td>
+          <td><a href="https://www.reuters.com/world/iran-war-live-israeli-strike-kills-four-lebanon-us-names-its-first-casualties-2026-03-04/">路透社</a> / 北約 / 土耳其</td>
+          <td><strong>北約攔截飛向土耳其領空的伊朗彈道飛彈</strong></td>
+          <td>北約防空系統擊落一枚飛向土耳其的伊朗彈道飛彈；伊朗關聯的攻擊同時打擊了亞塞拜然境內目標，引發巴庫與安卡拉強烈譴責。</td>
+          <td>衝突外溢至北約成員國領土及非交戰國境內，大幅增加了更廣泛聯盟介入的風險，並進一步孤立伊朗。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table 2 -->
+  <h2>表 2 — 各戰略行為者傷亡與兵力變動</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>行為者</th>
+          <th>軍事傷亡（累計）</th>
+          <th>軍事 24h 變動</th>
+          <th>平民傷亡（累計）</th>
+          <th>平民 24h 變動</th>
+          <th>總計</th>
+          <th>兵力變動</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>美國</strong></td>
+          <td>6 人陣亡、5+ 人重傷（科威特舒艾拜港無人機攻擊，3/1）</td>
+          <td>過去 24 小時無新增軍事死亡通報</td>
+          <td>0</td>
+          <td>無變動</td>
+          <td>11+</td>
+          <td>波斯灣海軍部署增加；油輪護航行動啟動；航空母艦打擊群重新部署</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>以色列</strong></td>
+          <td>約 11 人死亡（含貝特謝梅什飛彈襲擊 9 名平民，3/1）</td>
+          <td>特拉維夫遭伊朗飛彈攻擊出現爆炸；無新增確認死亡</td>
+          <td>約 10 人死亡（累計）</td>
+          <td>特拉維夫/耶路撒冷響起警報；24h 內無新增確認平民死亡</td>
+          <td>約 21+</td>
+          <td>擴大預備役動員；地面入侵黎巴嫩已獲授權（3/3）；340+ 架戰機執行雙線空中作戰</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>伊朗及代理人</strong></td>
+          <td>軍事傷亡未單獨確認；革命衛隊損失可能甚鉅</td>
+          <td>+80–150（估計，含德黑蘭空襲及海軍損失）</td>
+          <td>1,045+ 人死亡 / 6,000+ 人受傷（伊朗官媒，第 5 天累計）</td>
+          <td>+185（估計，含德黑蘭地區學校及基礎設施遇襲）</td>
+          <td>7,000+</td>
+          <td>迪納號確認被擊沉；空軍及海軍基礎設施嚴重受損；真主黨在貝魯特遭受重大損失</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>其他區域行為者</strong></td>
+          <td>黎巴嫩：123 人死亡 / 683 人受傷（自 3/1 起）；亞塞拜然：有傷亡通報</td>
+          <td>黎巴嫩：+15–20（貝魯特南郊）</td>
+          <td>含於上述總數（黎巴嫩傷亡多數為平民）</td>
+          <td>+50（估計）</td>
+          <td>800+（黎巴嫩）</td>
+          <td>黎巴嫩取消伊朗免簽；土耳其啟動北約防空；阿聯酋僅維持有限航班營運；區域撤僑大幅增加</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table 3 -->
+  <h2>表 3 — 軍事力量與軍械概覽</h2>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>國家</th>
+          <th>總軍事人員</th>
+          <th>海軍艦艇</th>
+          <th>飛彈儲備（估計）</th>
+          <th>戰鬥機</th>
+          <th>24h 變動</th>
+          <th>來源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>美國</strong></td>
+          <td>約 2,100,000</td>
+          <td>2 個航母打擊群（地中海＋波斯灣）；潛艇活躍於印度洋</td>
+          <td>10,000+ 枚精準導引武器</td>
+          <td>3,000+（含 B-2）</td>
+          <td>護航行動啟動；潛艇確認擊沉伊朗迪納號</td>
+          <td>IISS 軍事平衡 2025；五角大廈聲明</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>以色列</strong></td>
+          <td>約 640,000（含全面後備動員）</td>
+          <td>5 艘潛艇、巡防艦、飛彈快艇</td>
+          <td>2,000+（箭式、大衛投石索、鐵穹＋對地攻擊彈藥）</td>
+          <td>340+（F-35I、F-15I、F-16I）</td>
+          <td>同步對德黑蘭及貝魯特執行打擊；美國彈藥補給持續進行</td>
+          <td>Global Firepower；以色列國防軍聲明</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>伊朗</strong></td>
+          <td>約 1,000,000（現役＋巴斯基民兵）</td>
+          <td>嚴重受損；迪納號已沉沒</td>
+          <td>3,000+ 枚彈道飛彈及無人機（開戰前）；庫存快速消耗</td>
+          <td>150+（F-14、MiG-29、Su-24）</td>
+          <td>海軍戰力遭削弱；空軍基礎設施持續遭轟炸；飛彈發射頻率下降</td>
+          <td>CSIS 飛彈威脅計畫；半島電視台</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Strategic Analysis -->
+  <h2>戰略分析</h2>
+  <ul class="analysis-list">
+    <li>
+      <strong>看不到退場機制</strong>
+      川普要求主導伊朗下任領導人人選，加上參議院拒絕限制戰爭權力，已封堵了短期內降級的兩條最可能路徑（外交談判與國內立法制衡）。衝突走向與政府最初規劃的 4–5 週持續空中打擊行動一致。
+    </li>
+    <li>
+      <strong>以色列雙線作戰提高脆弱性</strong>
+      以色列同步打擊德黑蘭與貝魯特，加上已授權的黎巴嫩地面入侵，構成自 1973 年以來最具野心的軍事態勢。任何作戰層面的挫折——例如伊朗飛彈成功打擊關鍵基礎設施、或真主黨地面交戰造成重大傷亡——都可能迅速改變國內與國際社會的評估基礎。
+    </li>
+    <li>
+      <strong>區域外溢已非假設情境</strong>
+      伊朗的攻擊已波及土耳其（北約攔截）、亞塞拜然（直接命中）、阿聯酋（第一天即遇襲）及科威特（6 名美軍陣亡）。每一次額外的外溢事件都會提高與非交戰國發生意外升級的機率，尤其是在北約東南翼地區。
+    </li>
+  </ul>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="sources">
+      <strong>參考來源：</strong>美聯社、路透社、紐約時報、CNN、衛報、半島電視台、BBC、德國之聲、Sky News、CNBC、CBS News、華盛頓郵報、海灣新聞、印度教報、印度斯坦時報、NPR、聯合國新聞、維基百科（即時追蹤彙整）。
+    </div>
+    <div class="end-mark">— 簡報結束 —</div>
+  </footer>
+
+</div>
+</body>
+</html>
